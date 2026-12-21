@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegance Boutique | Women's Fashion</title>
+<meta name="description" content="Elegance Boutique: sarees, lehengas, dresses and designer wear for every occasion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf7f0;--champagne:#efe3d0;--blush:#f4dcd8;--brown:#5a3d2b;--black:#1a1614;--gold:#b8924a;--gold-d:#9a7733}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Jost',sans-serif;font-weight:300;background:var(--cream);color:var(--black);line-height:1.7;font-size:1rem}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15;color:var(--brown)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.6rem}
+h3{font-size:1.35rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{padding:5.5rem 6vw}
+.head{text-align:center;max-width:640px;margin:0 auto 3rem}
+.head p{color:#6b5a4e}
+.rule{width:56px;height:2px;background:var(--gold);margin:1rem auto 0}
+.btn{display:inline-block;padding:.85rem 2rem;border-radius:50px;border:1.5px solid var(--gold);background:var(--gold);color:#fff;font:500 .85rem 'Jost',sans-serif;letter-spacing:.08em;cursor:pointer;transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.btn:hover{background:var(--gold-d);border-color:var(--gold-d);transform:translateY(-2px);box-shadow:0 8px 20px rgba(154,119,51,.3)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--black)}
+.btn.line{background:transparent;color:var(--brown);border-color:var(--brown);padding:.55rem 1.4rem}
+.btn.line:hover{background:var(--brown);color:#fff}
+
+/* NAVIGATION */
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--champagne)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 6vw;position:relative}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--brown);display:flex;align-items:center;gap:.6rem}
+.logo i{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-style:italic;font-size:1.15rem;color:var(--gold)}
+.links{display:flex;gap:2.2rem;list-style:none;align-items:center}
+.links a{font-size:.92rem;letter-spacing:.06em;position:relative;padding:.3rem 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--gold);transition:width .3s}
+.links a:hover::after{width:100%}
+.bag{display:inline-flex;align-items:center;gap:.4rem}
+.bag svg{width:22px;height:22px;stroke:var(--brown);fill:none;stroke-width:1.6}
+.bag b{background:var(--gold);color:#fff;border-radius:50%;width:19px;height:19px;font-size:.7rem;display:grid;place-items:center;font-weight:500}
+#menu,.burger{display:none}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;align-items:center;padding:0 6vw;color:#fff;background:linear-gradient(90deg,rgba(26,22,20,.78),rgba(26,22,20,.15)),url("https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1800&q=80") center/cover,var(--brown)}
+.hero div{max-width:600px}
+.hero h1{color:#fff;font-size:clamp(3rem,7vw,5.5rem);margin-bottom:1.2rem}
+.hero p{font-size:1.15rem;margin-bottom:2rem;color:#f3e9dc;max-width:460px}
+.hero .btn+.btn{margin-left:.8rem}
+
+/* CATEGORIES */
+#categories{background:var(--champagne)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.cat{background:var(--cream);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(90,61,43,.08);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.cat:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(90,61,43,.16)}
+.cat .ph{aspect-ratio:4/3;background:var(--blush);overflow:hidden}
+.cat img{transition:transform .6s}.cat:hover img{transform:scale(1.07)}
+.cat div.b{padding:1.2rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;flex:1;align-items:flex-start}
+.cat p{font-size:.92rem;color:#6b5a4e;flex:1}
+
+/* PRODUCTS */
+.sub{font-size:2rem;text-align:center;margin:3rem 0 1.5rem}
+.sub:first-of-type{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(90,61,43,.08);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(90,61,43,.16)}
+.card .ph{position:relative;aspect-ratio:3/4;background:linear-gradient(135deg,var(--blush),var(--champagne));overflow:hidden}
+.card img{transition:transform .6s}.card:hover img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;background:var(--black);color:var(--gold);font-size:.72rem;font-weight:500;letter-spacing:.06em;padding:.25rem .8rem;border-radius:50px}
+.tag.best{background:var(--gold);color:#fff}
+.info{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.info h3{font-size:1.25rem}
+.price{font-weight:500;color:var(--gold-d);font-size:1.1rem}
+.info p{font-size:.88rem;color:#6b5a4e;flex:1}
+.sizes{display:flex;gap:.4rem;margin:.4rem 0 .7rem}
+.sizes span{font-size:.75rem;border:1px solid var(--champagne);border-radius:50px;padding:.05rem .6rem;color:var(--brown)}
+.info .btn{width:100%;text-align:center;padding:.65rem}
+
+/* NEW ARRIVALS */
+#new{background:var(--blush)}
+.new{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1.5rem}
+.tile{position:relative;border-radius:14px;overflow:hidden;min-height:260px;background:var(--brown);color:#fff;display:flex;align-items:flex-end;transition:box-shadow .35s}
+.tile:hover{box-shadow:0 16px 32px rgba(90,61,43,.25)}
+.tile.big{grid-row:span 2;min-height:540px}
+.tile img{position:absolute;inset:0;transition:transform .6s}.tile:hover img{transform:scale(1.06)}
+.tile div{position:relative;width:100%;padding:1.5rem;background:linear-gradient(transparent,rgba(26,22,20,.85))}
+.tile h3{color:#fff}.tile p{font-size:.9rem;color:#f3e9dc}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 40px rgba(90,61,43,.18);background:var(--champagne)}
+.about p{margin-bottom:1rem;color:#4d3f35;font-size:1.05rem}
+.about blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--gold-d);border-left:2px solid var(--gold);padding-left:1.2rem;margin-top:1.5rem}
+
+/* WHY US */
+#why{background:var(--champagne)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.why div{background:var(--cream);padding:2rem;border-radius:14px;border-top:3px solid var(--gold);box-shadow:0 4px 16px rgba(90,61,43,.08)}
+.why p{font-size:.95rem;color:#6b5a4e;margin-top:.4rem}
+
+/* TESTIMONIALS */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev figure{background:#fff;padding:2rem;border-radius:14px;box-shadow:0 4px 16px rgba(90,61,43,.08)}
+.stars{color:var(--gold);letter-spacing:.2em;margin-bottom:.7rem}
+.rev blockquote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.45;color:var(--brown)}
+.rev figcaption{margin-top:1rem;font-size:.9rem;color:#6b5a4e}
+
+/* NEWSLETTER */
+#newsletter{background:var(--black);text-align:center;color:#e9dfd1}
+#newsletter h2{color:var(--gold)}
+#newsletter form{display:flex;gap:.7rem;max-width:520px;margin:1.8rem auto 0}
+input,textarea{font:inherit;padding:.85rem 1.3rem;border:1px solid var(--champagne);border-radius:50px;background:#fff;width:100%;color:var(--black)}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{border-radius:18px;resize:vertical;min-height:130px}
+.small{font-size:.8rem;margin-top:.8rem;opacity:.7}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem}
+.contact ul{list-style:none;margin-top:1.5rem;display:grid;gap:1rem}
+.contact li b{display:block;color:var(--brown);font-weight:500}
+form.cf{display:grid;gap:1rem;background:#fff;padding:2rem;border-radius:14px;box-shadow:0 4px 16px rgba(90,61,43,.08)}
+form.cf label{font-size:.9rem;color:var(--brown);display:grid;gap:.3rem}
+
+/* FOOTER */
+footer{background:var(--brown);color:#e9dfd1;padding:4rem 6vw 1.5rem}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem}
+footer .logo{color:#fff;margin-bottom:.8rem}
+footer h3{color:var(--gold);font-size:1.2rem;margin-bottom:.7rem}
+footer ul{list-style:none;display:grid;gap:.4rem;font-size:.92rem}
+footer a:hover{color:var(--gold)}
+footer p{font-size:.92rem}
+.copy{border-top:1px solid rgba(255,255,255,.18);margin-top:2.5rem;padding-top:1.2rem;text-align:center;font-size:.82rem;opacity:.8}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.cats,.grid{grid-template-columns:repeat(3,1fr)}.new{grid-template-columns:1fr 1fr}.tile.big{grid-row:auto;min-height:300px;grid-column:span 2}}
+@media(max-width:820px){
+section{padding:4rem 6vw}
+.cats,.grid{grid-template-columns:repeat(2,1fr)}
+.about,.contact,.why,.rev{grid-template-columns:1fr}
+.about{gap:2rem}.contact{gap:2.5rem}
+footer .cols{grid-template-columns:1fr 1fr}
+.burger{display:block;cursor:pointer;width:28px;height:20px;border-top:2px solid var(--brown);border-bottom:2px solid var(--brown);position:relative}
+.burger::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--brown)}
+.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:1.2rem 6vw 1.6rem;gap:1.1rem;align-items:flex-start;border-bottom:1px solid var(--champagne);box-shadow:0 12px 20px rgba(0,0,0,.08)}
+#menu:checked~.links{display:flex}
+.hero .btn+.btn{margin:.8rem 0 0}
+}
+@media(max-width:520px){
+.cats,.grid,.new{grid-template-columns:1fr}.tile.big{grid-column:auto}
+#newsletter form{flex-direction:column}
+footer .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav aria-label="Main navigation">
+  <a href="#home" class="logo"><i>E</i>Elegance Boutique</a>
+  <input type="checkbox" id="menu" aria-label="Toggle menu">
+  <label for="menu" class="burger" aria-hidden="true"></label>
+  <ul class="links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#new">New Arrivals</a></li>
+    <li><a href="#collection">Collections</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#collection" class="bag" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></svg><b>0</b></a></li>
+  </ul>
+</nav>
+</header>
+
+<main id="home">
+
+<!-- HERO -->
+<section class="hero" aria-label="Welcome">
+  <div>
+    <h1>Elegance Is an Attitude.</h1>
+    <p>Discover outfits that celebrate your personality, beauty and confidence.</p>
+    <a class="btn" href="#collection">Shop Collection</a><a class="btn ghost" href="#about">Explore More</a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="head"><h2>Shop by Category</h2><p>From wedding mornings to weekend brunches, find the look that feels like you.</p><div class="rule"></div></div>
+  <div class="cats">
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=70" alt="Woman in a traditional silk saree" loading="lazy"></div><div class="b"><h3>Traditional Wear</h3><p>Sarees and suits woven with heritage and grace.</p><a class="btn line" href="#traditional">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=70" alt="Woman wearing a modern western dress" loading="lazy"></div><div class="b"><h3>Western Wear</h3><p>Dresses and co-ords with a clean, modern cut.</p><a class="btn line" href="#western">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=70" alt="Woman in a glamorous party dress" loading="lazy"></div><div class="b"><h3>Party Wear</h3><p>Sparkle and satin for nights you will remember.</p><a class="btn line" href="#party">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=70" alt="Woman in relaxed casual clothing" loading="lazy"></div><div class="b"><h3>Casual Wear</h3><p>Easy, breathable outfits for everyday moments.</p><a class="btn line" href="#casual">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=70" alt="Woman in ethnic embroidered wear" loading="lazy"></div><div class="b"><h3>Ethnic Wear</h3><p>Embroidery and colour inspired by Indian craft.</p><a class="btn line" href="#traditional">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=600&q=70" alt="Bride in an embroidered bridal outfit" loading="lazy"></div><div class="b"><h3>Bridal Collection</h3><p>Lehengas and gowns made for your big day.</p><a class="btn line" href="#traditional">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=70" alt="Woman in a light summer dress outdoors" loading="lazy"></div><div class="b"><h3>Summer Collection</h3><p>Light fabrics and florals for warm, sunny days.</p><a class="btn line" href="#casual">Explore Collection</a></div></article>
+    <article class="cat"><div class="ph"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=70" alt="Woman in a designer couture outfit" loading="lazy"></div><div class="b"><h3>Designer Collection</h3><p>Limited pieces with distinctive design details.</p><a class="btn line" href="#new">Explore Collection</a></div></article>
+  </div>
+</section>
+
+<!-- OUR COLLECTION / PRODUCT GALLERY -->
+<section id="collection">
+  <div class="head"><h2>Our Collection</h2><p>Sixteen pieces, thoughtfully chosen. Cart buttons are for demonstration only.</p><div class="rule"></div></div>
+
+  <h3 class="sub" id="traditional">Traditional Wear</h3>
+  <div class="grid">
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=75" alt="Designer silk saree in deep jewel tones" loading="lazy"><span class="tag best">Bestseller</span></div><div class="info"><h3>Designer Silk Saree</h3><span class="price">₹3,499</span><p>Soft silk with a zari border and rich drape.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=75" alt="Floral Anarkali suit with flared skirt" loading="lazy"><span class="tag">New Arrival</span></div><div class="info"><h3>Floral Anarkali Suit</h3><span class="price">₹2,499</span><p>Flowing floral Anarkali with a gentle flare.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=600&q=75" alt="Embroidered lehenga with dupatta" loading="lazy"><span class="tag best">Bestseller</span></div><div class="info"><h3>Embroidered Lehenga</h3><span class="price">₹5,999</span><p>Hand-finished embroidery for festive occasions.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=600&q=75" alt="Elegant kurti in soft pastel colour" loading="lazy"></div><div class="info"><h3>Elegant Kurti</h3><span class="price">₹1,299</span><p>Straight-cut kurti with fine neckline detail.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+  </div>
+
+  <h3 class="sub" id="western">Western Wear</h3>
+  <div class="grid">
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=75" alt="Floral maxi dress" loading="lazy"><span class="tag">New Arrival</span></div><div class="info"><h3>Floral Maxi Dress</h3><span class="price">₹2,299</span><p>Floor-length florals with a flattering waist.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=75" alt="Elegant evening gown" loading="lazy"><span class="tag best">Bestseller</span></div><div class="info"><h3>Elegant Evening Gown</h3><span class="price">₹3,999</span><p>Graceful gown with a fitted bodice and long flow.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=75" alt="Casual summer dress" loading="lazy"></div><div class="info"><h3>Casual Summer Dress</h3><span class="price">₹1,599</span><p>Airy cotton dress for long, warm afternoons.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=75" alt="Women's co-ord set" loading="lazy"><span class="tag">New Arrival</span></div><div class="info"><h3>Women's Co-ord Set</h3><span class="price">₹2,199</span><p>Matching top and trousers, easy to dress up or down.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+  </div>
+
+  <h3 class="sub" id="party">Party Wear</h3>
+  <div class="grid">
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=75" alt="Sequin party dress" loading="lazy"><span class="tag best">Bestseller</span></div><div class="info"><h3>Sequin Party Dress</h3><span class="price">₹2,799</span><p>Shimmering sequins that catch every light.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=75" alt="Satin evening dress" loading="lazy"></div><div class="info"><h3>Satin Evening Dress</h3><span class="price">₹2,999</span><p>Smooth satin with a soft sheen and fluid fall.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=75" alt="Designer cocktail dress" loading="lazy"><span class="tag">New Arrival</span></div><div class="info"><h3>Designer Cocktail Dress</h3><span class="price">₹3,299</span><p>Knee-length silhouette with sculpted detailing.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=75&sat=-100" alt="Glamorous black gown" loading="lazy" style="object-position:center 20%"><span class="tag best">Bestseller</span></div><div class="info"><h3>Glamorous Black Gown</h3><span class="price">₹4,499</span><p>A timeless black gown with a dramatic finish.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+  </div>
+
+  <h3 class="sub" id="casual">Casual Wear</h3>
+  <div class="grid">
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=600&q=75" alt="Cotton kurti in a simple print" loading="lazy" style="object-position:center 30%"></div><div class="info"><h3>Cotton Kurti</h3><span class="price">₹899</span><p>Breathable cotton made for everyday comfort.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=75" alt="Printed midi dress" loading="lazy"><span class="tag">New Arrival</span></div><div class="info"><h3>Printed Midi Dress</h3><span class="price">₹1,799</span><p>Midi length with a playful, modern print.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=75" alt="Casual shirt dress with belt" loading="lazy"></div><div class="info"><h3>Casual Shirt Dress</h3><span class="price">₹1,499</span><p>Classic shirt styling, belted for shape.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+    <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=600&q=75" alt="Summer floral outfit" loading="lazy"><span class="tag best">Bestseller</span></div><div class="info"><h3>Summer Floral Outfit</h3><span class="price">₹1,999</span><p>Bright florals in a light, easy-to-wear set.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div><button class="btn" type="button">Add to Cart</button></div></article>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section id="new">
+  <div class="head"><h2>New Arrivals</h2><p>Fresh from the studio this season.</p><div class="rule"></div></div>
+  <div class="new">
+    <a class="tile big" href="#collection"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=75" alt="Model in the latest evening dress" loading="lazy"><div><h3>Latest Dresses</h3><p>Evening and day dresses, just landed.</p></div></a>
+    <a class="tile" href="#collection"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=75" alt="Model in a trendy co-ord outfit" loading="lazy"><div><h3>Trendy Outfits</h3><p>Co-ords and layers made to mix.</p></div></a>
+    <a class="tile" href="#collection"><img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=75" alt="Model in a seasonal summer collection dress" loading="lazy"><div><h3>Seasonal Collections</h3><p>Fabrics and colours picked for the season.</p></div></a>
+    <a class="tile" href="#collection"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=75" alt="Model in a new designer piece" loading="lazy"><div><h3>New Designer Arrivals</h3><p>Limited pieces from emerging designers.</p></div></a>
+    <a class="tile" href="#collection"><img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=600&q=75" alt="Model in a festive embroidered outfit" loading="lazy"><div><h3>Festive Edit</h3><p>Embroidered looks for celebrations.</p></div></a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=75" alt="Inside a boutique with clothing racks" loading="lazy"></div>
+    <div>
+      <h2>About Our Boutique</h2>
+      <div class="rule" style="margin-left:0;margin-bottom:1.5rem"></div>
+      <p>Fashion is more than just clothing. It is a way of expressing who you are. At Elegance Boutique, we believe every woman deserves to feel beautiful, confident and comfortable in what she wears.</p>
+      <p>Our collections are thoughtfully selected to bring together timeless traditions and modern fashion. Whether you are dressing for a special occasion or enjoying an everyday moment, we are here to make every outfit feel special.</p>
+      <blockquote>Dress the way you want to be remembered.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="head"><h2>Why Choose Us</h2><div class="rule"></div></div>
+  <div class="why">
+    <div><h3>Carefully Selected Designs</h3><p>Every piece is chosen by hand for its cut, detail and wearability.</p></div>
+    <div><h3>Premium Quality Fabrics</h3><p>Silks, cottons and satins that feel as good as they look.</p></div>
+    <div><h3>Affordable Luxury</h3><p>A refined look at prices that respect your budget.</p></div>
+    <div><h3>Customer
